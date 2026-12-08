@@ -28,14 +28,14 @@ describe("Test Retryer", () => {
   it("retryer should return value and have zero retries on first try", async () => {
     let res = await retryer(fetcher, {});
 
-    expect(fetcher).toBeCalledTimes(1);
+    expect(fetcher).toHaveBeenCalledTimes(1);
     expect(res).toStrictEqual({ data: "ok" });
   });
 
   it("retryer should return value and have 2 retries", async () => {
     let res = await retryer(fetcherFailOnSecondTry, {});
 
-    expect(fetcherFailOnSecondTry).toBeCalledTimes(2);
+    expect(fetcherFailOnSecondTry).toHaveBeenCalledTimes(2);
     expect(res).toStrictEqual({ data: "ok" });
   });
 
@@ -45,7 +45,7 @@ describe("Test Retryer", () => {
     try {
       res = await retryer(fetcherFail, {});
     } catch (err) {
-      expect(fetcherFail).toBeCalledTimes(8);
+      expect(fetcherFail).toHaveBeenCalledTimes(8);
       expect(err.message).toBe("Maximum retries exceeded");
     }
   });

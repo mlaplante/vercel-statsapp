@@ -300,8 +300,8 @@ const renderTopLanguages = (topLangs, options = {}) => {
   let width = isNaN(card_width)
     ? DEFAULT_CARD_WIDTH
     : card_width < MIN_CARD_WIDTH
-    ? MIN_CARD_WIDTH
-    : card_width;
+      ? MIN_CARD_WIDTH
+      : card_width;
   let height = calculateNormalLayoutHeight(langs.length);
 
   let finalLayout = "";

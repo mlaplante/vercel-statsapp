@@ -4,6 +4,7 @@ import { createProgressNode } from "../common/createProgressNode.js";
 import { I18n } from "../common/I18n.js";
 import {
   clampValue,
+  encodeHTML,
   flexLayout,
   getCardColors,
   lowercaseTrim,
@@ -49,7 +50,7 @@ const createCompactLangNode = ({ lang, totalSize, x, y }) => {
     <g transform="translate(${x}, ${y})">
       <circle cx="5" cy="6" r="5" fill="${color}" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        ${lang.name} - ${lang.text}
+        ${encodeHTML(String(lang.name))} - ${encodeHTML(String(lang.text))}
       </text>
     </g>
   `;
@@ -122,12 +123,12 @@ const createTextNode = ({
 
   return `
     <g class="stagger" style="animation-delay: ${staggerDelay}ms" transform="translate(25, 0)">
-      <text class="stat bold" y="12.5" data-testid="${id}">${label}:</text>
+      <text class="stat bold" y="12.5" data-testid="${encodeHTML(String(id)).replace(/"/g, "&quot;")}">${encodeHTML(String(label))}:</text>
       <text
         class="stat"
         x="${hideProgress ? 170 : 350}"
         y="12.5"
-      >${value}</text>
+      >${encodeHTML(String(value))}</text>
       ${cardProgress}
     </g>
   `;

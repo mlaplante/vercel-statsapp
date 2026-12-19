@@ -1,5 +1,6 @@
 import { renderRepoCard } from "../src/cards/repo-card.js";
 import { blacklist } from "../src/common/blacklist.js";
+import { isWhitelisted } from "../src/common/envs.js";
 import {
   clampValue,
   CONSTANTS,
@@ -30,6 +31,15 @@ export default async (req, res) => {
 
   if (blacklist.includes(username)) {
     return res.send(renderError("Something went wrong"));
+  }
+
+  if (!isWhitelisted(username)) {
+    return res.send(
+      renderError(
+        "This username is not whitelisted",
+        "Please deploy your own instance",
+      ),
+    );
   }
 
   if (locale && !isLocaleAvailable(locale)) {

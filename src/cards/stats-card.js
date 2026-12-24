@@ -4,6 +4,7 @@ import { I18n } from "../common/I18n.js";
 import { icons } from "../common/icons.js";
 import {
   clampValue,
+  encodeHTML,
   flexLayout,
   getCardColors,
   kFormatter,
@@ -283,7 +284,7 @@ const renderStatsCard = (stats = {}, options = { hide: [] }) => {
             dominant-baseline="central"
             text-anchor="middle"
           >
-            ${rank.level}
+            ${encodeHTML(String(rank.level))}
           </text>
         </g>
       </g>`;

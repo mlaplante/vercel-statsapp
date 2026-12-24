@@ -5,6 +5,7 @@ import { I18n } from "../common/I18n.js";
 import {
   chunkArray,
   clampValue,
+  encodeHTML,
   flexLayout,
   getCardColors,
   lowercaseTrim,
@@ -55,7 +56,7 @@ const createProgressTextNode = ({ width, color, name, progress, index }) => {
 
   return `
     <g class="stagger" style="animation-delay: ${staggerDelay}ms">
-      <text data-testid="lang-name" x="2" y="15" class="lang-name">${name}</text>
+      <text data-testid="lang-name" x="2" y="15" class="lang-name">${encodeHTML(name)}</text>
       <text x="${progressTextX}" y="34" class="lang-name">${progress}%</text>
       ${createProgressNode({
         x: 0,
@@ -88,7 +89,7 @@ const createCompactLangNode = ({ lang, totalSize, index }) => {
     <g class="stagger" style="animation-delay: ${staggerDelay}ms">
       <circle cx="5" cy="6" r="5" fill="${color}" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        ${lang.name} ${percentage}%
+        ${encodeHTML(lang.name)} ${percentage}%
       </text>
     </g>
   `;

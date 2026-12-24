@@ -30,7 +30,7 @@ const languageColors = require("../common/languageColors.json"); // now works
  */
 const noCodingActivityNode = ({ color, text }) => {
   return `
-    <text x="25" y="11" class="stat bold" fill="${color}">${text}</text>
+    <text x="25" y="11" class="stat bold" fill="${encodeHTML(String(color))}">${text}</text>
   `;
 };
 

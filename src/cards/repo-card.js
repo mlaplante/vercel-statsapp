@@ -20,20 +20,23 @@ import { repoCardLocales } from "../translations.js";
  * @param {string} textColor The color of the text.
  * @returns {string} Wrapped repo description SVG object.
  */
-const getBadgeSVG = (label, textColor) => `
+const getBadgeSVG = (label, textColor) => {
+  const color = encodeHTML(String(textColor));
+  return `
   <g data-testid="badge" class="badge" transform="translate(320, -18)">
-    <rect stroke="${textColor}" stroke-width="1" width="70" height="20" x="-12" y="-14" ry="10" rx="10"></rect>
+    <rect stroke="${color}" stroke-width="1" width="70" height="20" x="-12" y="-14" ry="10" rx="10"></rect>
     <text
       x="23" y="-5"
       alignment-baseline="central"
       dominant-baseline="central"
       text-anchor="middle"
-      fill="${textColor}"
+      fill="${color}"
     >
-      ${label}
+      ${encodeHTML(String(label))}
     </text>
   </g>
 `;
+};
 
 /**
  * Creates a node to display the primary programming language of the repository.

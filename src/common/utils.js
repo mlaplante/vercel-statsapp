@@ -28,7 +28,7 @@ const renderError = (message, secondaryMessage = "") => {
     <text x="25" y="45" class="text">Something went wrong! file an issue at https://tiny.one/readme-stats</text>
     <text data-testid="message" x="25" y="55" class="text small">
       <tspan x="25" dy="18">${encodeHTML(message)}</tspan>
-      <tspan x="25" dy="18" class="gray">${secondaryMessage}</tspan>
+      <tspan x="25" dy="18" class="gray">${encodeHTML(secondaryMessage)}</tspan>
     </text>
     </svg>
   `;
@@ -44,9 +44,10 @@ const renderError = (message, secondaryMessage = "") => {
  */
 const encodeHTML = (str) => {
   return str
-    .replace(/[\u00A0-\u9999<>&](?!#)/gim, (i) => {
-      return "&#" + i.charCodeAt(0) + ";";
-    })
+    .replace(/&(?!#)/g, "&#38;") // Leave existing numeric entities alone.
+    .replace(/</g, "&#60;")
+    .replace(/>/g, "&#62;")
+    .replace(/[\u00A0-\u9999]/g, (i) => "&#" + i.charCodeAt(0) + ";")
     .replace(/\u0008/gim, "");
 };
 
@@ -125,7 +126,12 @@ const clampValue = (number, min, max) => {
  * @returns {boolean} True if the given string is a valid gradient.
  */
 const isValidGradient = (colors) => {
-  return isValidHexColor(colors[1]) && isValidHexColor(colors[2]);
+  const [angle, ...stops] = colors;
+  return (
+    /^-?\d+(\.\d+)?$/.test(angle) &&
+    stops.length > 1 &&
+    stops.every((stop) => isValidHexColor(stop))
+  );
 };
 
 /**

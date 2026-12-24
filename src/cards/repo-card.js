@@ -45,8 +45,8 @@ const getBadgeSVG = (label, textColor) => `
 const createLanguageNode = (langName, langColor) => {
   return `
   <g data-testid="primary-lang">
-    <circle data-testid="lang-color" cx="0" cy="-5" r="6" fill="${langColor}" />
-    <text data-testid="lang-name" class="gray" x="15">${langName}</text>
+    <circle data-testid="lang-color" cx="0" cy="-5" r="6" fill="${encodeHTML(langColor)}" />
+    <text data-testid="lang-name" class="gray" x="15">${encodeHTML(langName)}</text>
   </g>
   `;
 };
@@ -75,7 +75,7 @@ const iconWithLabel = (icon, label, testid) => {
       ${icon}
     </svg>
   `;
-  const text = `<text data-testid="${testid}" class="gray">${label}</text>`;
+  const text = `<text data-testid="${testid}" class="gray">${encodeHTML(String(label))}</text>`;
   return flexLayout({ items: [iconSvg, text], gap: 20 }).join("");
 };
 
